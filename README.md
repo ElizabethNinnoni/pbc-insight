@@ -1,45 +1,28 @@
-# PBC Insight — redesigned Streamlit application
+# PBC Insight
 
-This folder contains a multi-page redesign of the existing PBC Insight application.
-It retains the supplied fitted Random Forest pipeline and existing predictor names.
+PBC Insight is a Streamlit student research prototype that explores estimation of the histological Stage (1–4) recorded in the historical Mayo Primary Biliary Cholangitis (PBC) dataset.
 
-## Pages
-
-- Home
-- Dataset Explorer
-- Stage Prediction
-- Model Performance
-- About the Project
+## App pages
+- **Home** – focused landing page and app overview.
+- **Data Insights** – dataset summary, recorded Stage distribution, missingness, model comparison, held-out test metrics and confusion matrix.
+- **Stage Prediction** – interactive estimate using the saved Random Forest pipeline.
+- **About** – project scope and limitations.
 
 ## Run locally
-
-1. Extract the project folder.
-2. Open a terminal in the extracted folder.
-3. Install dependencies:
-
 ```bash
-python -m pip install -r requirements.txt
-```
-
-4. Start the application:
-
-```bash
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Keep `pbc_stage_model.pkl` in the same folder as `app.py`.
+## Files
+- `app.py`: home page
+- `common.py`: shared theme, sidebar and model loader
+- `pages/`: Streamlit multi-page app
+- `pbc_stage_model.pkl`: trained preprocessing and Random Forest pipeline
+- `cirrhosis.csv`: bundled dataset
+- `model_metrics.json`: model evaluation results
+- `model_training.py`: training and evaluation script
+- `liver_cirrhosis_eda_updated.ipynb`: exploratory data analysis notebook
 
-## Deploy to Streamlit Community Cloud
-
-Upload the contents of this folder to the GitHub repository connected to your Streamlit deployment. Set the main file path to `app.py`. Streamlit will detect the `pages/` folder and show the page navigation in the sidebar.
-
-## Important project-file notes
-
-- The supplied dataset upload was named `cirrhosis.xls`, but its contents are comma-separated text (CSV), not an Excel workbook. It has been saved in this project as `cirrhosis.csv` so the app can load it reliably.
-- `model_metrics.json` is included. The Model Performance page displays the supplied cross-validation comparison, held-out test metrics, classification report and confusion matrix.
-- `model_training.py` expects `cirrhosis.csv` beside it. Run `python model_training.py` to regenerate the model and `model_metrics.json` when retraining is required.
-- The team contact phone number from the original public-facing app has been omitted from this redesign. Team member names are shown only on the About page and should be checked for preferred spelling before publication.
-
-## Safety
-
-PBC Insight is an educational research prototype. It is not a medical device, has not been externally validated and must not be used for diagnosis, treatment decisions or clinical decision-making.
+## Scope and limitations
+The app estimates a Stage label recorded in a historical dataset. It is not a diagnosis, does not predict future disease progression, has not been externally validated, and must not be used for clinical decisions. Model performance is modest and varies across classes; Stage 1 is particularly under-represented.
